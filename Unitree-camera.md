@@ -60,14 +60,13 @@ roslaunch mjpeg_cam mjpeg_cam_run.launch
 #### Dependencies
 You may need to install [v4l-utils](https://launchpad.net/ubuntu/bionic/+package/v4l-utils) to allow changing camera configurations.
 
-With internet connection:
+**With internet connection:**
 ```
 sudo apt install v4l-utils
 ```
 
-Without internet connection:
-1. Download the package from a PC with internet connection from https://launchpad.net/ubuntu/bionic/+package/v4l-utils
- - look for one for `arm64 (Release)`
+**Without internet connection:**
+1. Download the package from a PC with internet connection from https://launchpad.net/ubuntu/bionic/+package/v4l-utils. Look for one for `arm64 (Release)`.
 2. SCP the package into the Nano PC, e.g.:
 ```
 scp ~/Downloads/v4l-utils_1.14.2-1_arm64.deb unitree@192.168.123.15:.
