@@ -43,6 +43,8 @@ This format is not well supported by the mainstream ros packages such as `usb_ca
 
 Fortunately, we found [mjpeg_cam](https://github.com/rsmohamad/mjpeg_cam) work well with these cameras. It requires no extra dependencies.
 
+> **Note:** for some reason, this does not work on the head camera, which is plugged into 192.168.123.13.
+
 To install:
 ```
 cd unitree_ws/src
