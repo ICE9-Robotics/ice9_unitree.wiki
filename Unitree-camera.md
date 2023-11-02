@@ -79,5 +79,4 @@ You may need first to disable some autostart scripts. We suggest you follow [Dis
 
 The necessary items you need to disable are:
 - camerarosnode
-- 03persontrack
 - imageai
