@@ -1,5 +1,5 @@
 # Overview
-The Go1 has four cameras, including one head camera, two side cameras (left and right) and one bottom camera. These are all stereo cameras from [Sunplusit](https://www.sunplusit.com/EN/Product/PcCamera), as shown under _Bus 001 Device 003_:
+The Go1 has five cameras, including one head camera, two side cameras (left and right) and two bottom cameras (front and rear). These are all stereo cameras from [Sunplusit](https://www.sunplusit.com/EN/Product/PcCamera), as shown under _Bus 001 Device 003_:
 ```
 $ lsusb
 Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
@@ -39,11 +39,7 @@ ioctl: VIDIOC_ENUM_FMT
 	Pixel Format: 'MJPG' (compressed)
 	Name        : Motion-JPEG
 ```
-This format is not well supported by the mainstream ros packages such as `usb_cam` or `video_stream_opencv`.
-
-Fortunately, we found [mjpeg_cam](https://github.com/rsmohamad/mjpeg_cam) work well with these cameras. It requires no extra dependencies.
-
-> **Note:** for some reason, this does not work on the head camera, which is plugged into 192.168.123.13.
+Also `MJPG` isn't a rear format, but these cameras do not seem to work with the mainstream ros packages such as `usb_cam` or `video_stream_opencv`. With limited success, we found [mjpeg_cam](https://github.com/rsmohamad/mjpeg_cam) can work with _some_ of these cameras, including the right side camera and rear bottom camera, which are `/dev/video0 @ 192.168.123.14` and `/dev/video0 @ 192.168.123.15`.
 
 To install:
 ```
@@ -77,3 +73,11 @@ scp ~/Downloads/v4l-utils_1.14.2-1_arm64.deb unitree@192.168.123.15:.
 ```
 sudo dpkg -i ~/v4l-utils_1.14.2-1_arm64.deb
 ```
+
+### Disable autostart
+You may need first to disable some autostart scripts. We suggest you follow [Disable individual items](https://github.com/ICE9-Robotics/ice9_unitree/wiki/Unitree-camera/_edit#disable-individual-items).
+
+The necessary items you need to disable are:
+- camerarosnode
+- 03persontrack
+- imageai
