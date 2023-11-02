@@ -1,7 +1,12 @@
 # Overview
-The Go1 has four cameras, including one head camera, two side cameras (left and right) and one bottom camera. These are all stereo cameras from [Sunplusit](https://www.sunplusit.com/EN/Product/PcCamera):
+The Go1 has four cameras, including one head camera, two side cameras (left and right) and one bottom camera. These are all stereo cameras from [Sunplusit](https://www.sunplusit.com/EN/Product/PcCamera), as shown under _Bus 001 Device 003_:
 ```
 $ lsusb
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 001 Device 003: ID 1bcf:2cd1 Sunplus Innovation Technology Inc. 
+Bus 001 Device 008: ID 19d2:1405 ZTE WCDMA Technologies MSM 
+Bus 001 Device 002: ID 05e3:0610 Genesys Logic, Inc. 4-port hub
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 ```
 
 # UnitreeCameraSdk
@@ -12,7 +17,8 @@ The SDK provides a pre-compiled library as well as several c/c++ examples. Users
 # ROS integration
 The ros package for these cameras can be found in the `Unitree` folder in each of the Nano PCs:
 ```
-ls ~/Unitree/autostart/camerarosnode/cameraRosNode
+$ ls ~/Unitree/autostart/camerarosnode/cameraRosNode
+build  devel  kill.sh  patch  src  startNode.sh
 ```
 However, the package only provides the code for pointcloud. To make use of the RGB feed, users are left alone to find their own solutions.
 
@@ -26,8 +32,12 @@ cd ~/Unitree/autostart/camerarosnode/cameraRosNode
 ## RGB image
 The image feed of the camera is in `MJPG` format:
 ```
-$ l4v2-ctl -d /dev.video --list-formats
-
+$ v4l2-ctl -d /dev/video0 --list-formats
+ioctl: VIDIOC_ENUM_FMT
+	Index       : 0
+	Type        : Video Capture
+	Pixel Format: 'MJPG' (compressed)
+	Name        : Motion-JPEG
 ```
 This format is not well supported by the mainstream ros packages such as `usb_cam` or `video_stream_opencv`.
 
