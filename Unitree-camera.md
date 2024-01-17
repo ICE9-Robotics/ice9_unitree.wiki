@@ -83,7 +83,7 @@ scp ~/Downloads/v4l-utils_1.14.2-1_arm64.deb unitree@192.168.123.15:.
 sudo dpkg -i ~/v4l-utils_1.14.2-1_arm64.deb
 ```
 
-### Disable autostart
+## Disable autostart
 You may need first to disable some autostart scripts. We suggest you follow [Disable individual items](https://github.com/ICE9-Robotics/ice9_unitree/wiki/Unitree-camera/_edit#disable-individual-items).
 
 The necessary items you need to disable are:
