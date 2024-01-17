@@ -39,7 +39,7 @@ ioctl: VIDIOC_ENUM_FMT
 	Pixel Format: 'MJPG' (compressed)
 	Name        : Motion-JPEG
 ```
-Also `MJPG` isn't a rear format, but these cameras do not seem to work with the mainstream ros packages such as `usb_cam` or `video_stream_opencv`. With limited success, we found [mjpeg_cam](https://github.com/rsmohamad/mjpeg_cam) can work with _some_ of these cameras, including the right side camera and rear bottom camera, which are `/dev/video0 @ 192.168.123.14` and `/dev/video0 @ 192.168.123.15`.
+It is well supported by the [mjpeg_cam](https://github.com/rsmohamad/mjpeg_cam) package with one caveat that the cameras need to be unlocked using the SDK.
 
 To install:
 ```
@@ -49,7 +49,16 @@ cd ..
 catkin_make
 ```
 
-To use:
+To unlock the camera, you can run example_getRawFrame once and kill it:
+```sh
+cd ${HOME}/Unitree/sdk/UnitreeCameraSdk/bins
+./example_getRawFrame 1
+# take a short break until the software loads up or `sleep 10`
+pid=`ps ux | grep ./example_getRawFrame | grep bash | grep -v grep | head -1 " awk '{print $2}'`
+kill ${pid}
+```
+
+Then you may launch the ros package:
 ```
 source devel/setup.bash
 roslaunch mjpeg_cam mjpeg_cam_run.launch
